@@ -1,5 +1,5 @@
 from .ratio import Ratio
-from std.hashlib.hasher import Hasher
+from std.hash.hasher import Hasher
 from std.math import (
     Ceilable,
     CeilDivable,
@@ -10,7 +10,6 @@ from std.math import (
     floor,
     trunc,
 )
-from std.math import DivModable, Powable
 from std.utils._select import _select_register_value as select
 
 comptime Suffix = String
@@ -826,7 +825,7 @@ struct Quantity[D: Dimensions, DT: DType = DType.float64, Width: Int = 1](
         """The value rounded down."""
         return {self._value.__floor__()}
 
-    @always_inline("builtin")
+    @always_inline
     def __round__(self) -> Self:
         """The value rounded."""
         return {self._value.__round__()}
