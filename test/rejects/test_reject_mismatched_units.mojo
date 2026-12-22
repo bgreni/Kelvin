@@ -1,12 +1,11 @@
 from kelvin import *
-from sys.param_env import *
+from std.sys import get_defined_string
 
 
 def main():
-    comptime CASE = env_get_string["CASE"]()
+    comptime CASE = get_defined_string["CASE"]()
 
-    @parameter
-    if CASE == "add":
+    comptime if CASE == "add":
         var a = Meter(10) + Second(10)
     elif CASE == "sub":
         var a = Meter(10) - Second(10)
